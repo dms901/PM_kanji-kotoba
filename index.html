@@ -33,8 +33,8 @@ const DATA=[{"id":"b1-1-0","chapter":1,"no":1,"kanji":"正しい","reading":"た
 // KONFIGURASI UNTUK HOSTING PUBLIK:
 // Isi URL dan Publishable/anon key project Supabase milikmu di bawah ini satu kali sebelum upload.
 // Publishable/anon key boleh berada di frontend jika RLS aktif. JANGAN gunakan service_role key.
-const DEPLOY_SUPABASE_URL = '';
-const DEPLOY_SUPABASE_ANON_KEY = '';
+const DEPLOY_SUPABASE_URL = 'https://hbrfcwbdchcnjkjkcplb.supabase.co';
+const DEPLOY_SUPABASE_ANON_KEY = 'sb_publishable_aQG8WZJk94WjBErO3w_9Iw_tVe_JJ9V';
 
 const SQL=`create table if not exists public.kotoba_progress (
   user_id uuid not null references auth.users(id) on delete cascade,
@@ -90,7 +90,7 @@ async function loadUserProgress(user){
 async function initSupabase(){
   const url=DEPLOY_SUPABASE_URL.trim()||localStorage.getItem('kotoba_pm_url');
   const key=DEPLOY_SUPABASE_ANON_KEY.trim()||localStorage.getItem('kotoba_pm_key');
-  if(!url||!key){$('syncState').textContent='Konfigurasi Supabase belum diisi. Isi URL dan Publishable/anon key di ⚙ Database.';showAuth('login','Hubungkan Supabase terlebih dahulu.');return;}
+  if(!url||!key){$('syncState').textContent='Konfigurasi database aplikasi belum tersedia. Hubungi pemilik aplikasi.';showAuth('login','Database aplikasi sedang disiapkan. Coba muat ulang halaman.');return;}
   client=window.supabase.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   const {data,error}=await client.auth.getSession();if(error)throw error;
   if(data.session){await loadUserProgress(data.session.user);}else{showLoggedOut();}
